@@ -95,7 +95,7 @@ require_cmd() {
 require_cmd node
 require_cmd npm
 require_cmd ssh
-require_cmd rsync
+require_cmd tar
 require_cmd curl
 require_cmd shasum
 
@@ -123,15 +123,12 @@ ASSET_PATHS=()
 while IFS= read -r rel_asset; do
   [[ -n "$rel_asset" ]] && ASSET_PATHS+=("$rel_asset")
 done < <(
-  node - "${DIST_DIR}/index.html" <<'NODE'
-const fs = require('fs');
-const html = fs.readFileSync(process.argv[2], 'utf8');
-const matches = [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map((m) => m[1]);
-const unique = [...new Set(matches)];
-for (const item of unique) {
-  console.log(item);
-}
-NODE
+  node -e '
+    const fs = require("fs");
+    const html = fs.readFileSync(process.argv[1], "utf8");
+    const matches = [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map((m) => m[1]);
+    for (const item of [...new Set(matches)]) console.log(item);
+  ' "${DIST_DIR}/index.html"
 )
 
 if [[ -f "${DIST_DIR}/assets/ui/title-bg.webp" ]]; then
@@ -167,44 +164,51 @@ SSH_OPTS=(
 SSH_CMD=(ssh "${SSH_OPTS[@]}" "${SSH_USER}@${HOST}")
 RSYNC_RSH="ssh -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
 
-# 3. 清理远程旧版遗留文件（严格零备份纯替换）
+# 3 & 4. 压缩打包上传并零备份纯替换至目标目录（兼容 macOS openrsync 与群晖 NAS）
 if [[ "$DRY_RUN" -eq 1 ]]; then
-  log "步骤 3/5：[dry-run] 将清理远程目录中遗留的 .backups/.prev/.rollback/hilda-homeward-v2.html/.upload-*.html"
+  FILE_COUNT="$(find "${DIST_DIR}" -type f | wc -l | tr -d ' ')"
+  log "步骤 3/5：[dry-run] 将压缩打包 dist/（共 ${FILE_COUNT} 个文件），上传后零备份纯替换 ${REMOTE_DIRS[*]}"
+  log "步骤 4/5：[dry-run] 将彻底清理旧文件与 .backups/.prev/.rollback，写入最新构建产物"
 else
-  log "步骤 3/5：准备目标目录并清理遗留旧文件（零备份纯替换）..."
-  "${SSH_CMD[@]}" sh -s -- "${REMOTE_DIRS[@]}" <<'REMOTE'
+  log "步骤 3/5：压缩打包 dist/ 并通过 SSH 流式上传（零备份纯替换）..."
+  TMP_TAR="$(mktemp)"
+  COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf "$TMP_TAR" -C "${DIST_DIR}" . 2>/dev/null \
+    || COPYFILE_DISABLE=1 tar -czf "$TMP_TAR" -C "${DIST_DIR}" .
+  TAR_SIZE="$(du -h "$TMP_TAR" | awk '{print $1}')"
+  TAR_HASH="$(shasum -a 256 "$TMP_TAR" | awk '{print $1}')"
+  REMOTE_TAR="/tmp/hilda-v5-deploy-$$.tar.gz"
+  log "步骤 4/5：上传压缩包（${TAR_SIZE}，SHA-256 ${TAR_HASH:0:12}...）并纯替换远程目录..."
+  "${SSH_CMD[@]}" "cat > '${REMOTE_TAR}'" < "$TMP_TAR"
+  rm -f "$TMP_TAR"
+  "${SSH_CMD[@]}" sh -s -- "$REMOTE_TAR" "$TAR_HASH" "$LOCAL_INDEX_HASH" "${REMOTE_DIRS[@]}" <<'REMOTE'
 set -eu
+tmp_archive="$1"
+expected_tar_hash="$2"
+expected_index_hash="$3"
+shift 3
+
+trap 'rm -f "$tmp_archive"' EXIT
+
+actual_tar_hash="$(sha256sum "$tmp_archive" | awk '{print $1}')"
+[ "$actual_tar_hash" = "$expected_tar_hash" ] || {
+  echo "上传压缩包哈希不匹配，中止替换（期望 $expected_tar_hash，实际 $actual_tar_hash）" >&2
+  exit 1
+}
+
 for dir in "$@"; do
   mkdir -p "$dir"
-  rm -rf \
-    "$dir/.backups" \
-    "$dir/.prev" \
-    "$dir/.rollback" \
-    "$dir/hilda-homeward-v2.html" \
-    "$dir"/.upload-*.html \
-    "$dir"/.*.tmp
+  find "$dir" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  tar -xzf "$tmp_archive" -C "$dir"
+  chmod -R a+rX "$dir"
+  actual_index_hash="$(sha256sum "$dir/index.html" | awk '{print $1}')"
+  [ "$actual_index_hash" = "$expected_index_hash" ] || {
+    echo "目标目录 $dir/index.html 校验失败" >&2
+    exit 1
+  }
+  echo "  ✓ 已纯替换并校验：$dir"
 done
 REMOTE
 fi
-
-# 4. rsync 同步 dist/ 至两个目标目录
-RSYNC_ARGS=(
-  -az
-  --delete
-  --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r
-  -e "$RSYNC_RSH"
-)
-if [[ "$DRY_RUN" -eq 1 ]]; then
-  RSYNC_ARGS+=(--dry-run --itemize-changes)
-  log "步骤 4/5：[dry-run] 演练 rsync 同步 dist/ 至远程目标目录..."
-else
-  log "步骤 4/5：通过 rsync -az --delete 纯替换同步 dist/ 至远程目标目录..."
-fi
-
-for dir in "${REMOTE_DIRS[@]}"; do
-  log "同步 -> ${SSH_USER}@${HOST}:${dir}/"
-  rsync "${RSYNC_ARGS[@]}" "${DIST_DIR}/" "${SSH_USER}@${HOST}:${dir}/"
-done
 
 # 5. 线上验活（curl --fail）
 if [[ "$DRY_RUN" -eq 1 ]]; then
