@@ -1,0 +1,773 @@
+{
+  "group": "worlds-a",
+  "generatedAt": "2026-12-01T02:39:33.886691+00:00",
+  "sourceConfig": "tools/art-pipeline/prompts-ch123.json",
+  "summary": {
+    "total": 20,
+    "ready": 20,
+    "missing": 0,
+    "totalKb": 4420.7
+  },
+  "assets": [
+    {
+      "id": "1-1",
+      "chapter": "ch01",
+      "title": "希尔达阁楼卧室",
+      "targetWebp": "public/assets/chapters/ch01/1-1.webp",
+      "publicUrl": "assets/chapters/ch01/1-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "right:1-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-1.jpg",
+      "bytes": 214298,
+      "kb": 209.3,
+      "sha256": "44f69a4ca9b89284ada52a9ede0212723f71aa68b7958c309c3476f7ef42259d",
+      "skipped": true
+    },
+    {
+      "id": "1-2",
+      "chapter": "ch01",
+      "title": "妈妈的温暖客厅",
+      "targetWebp": "public/assets/chapters/ch01/1-2.webp",
+      "publicUrl": "assets/chapters/ch01/1-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-1",
+        "back:1-3",
+        "right:1-4"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-2.jpg",
+      "bytes": 214142,
+      "kb": 209.1,
+      "sha256": "a754d6f1bf5e0bf5e2e2809c5509c84b7491c0a1d294b0a25c8941ed30559528",
+      "skipped": true
+    },
+    {
+      "id": "1-3",
+      "chapter": "ch01",
+      "title": "屋后雨棚小院",
+      "targetWebp": "public/assets/chapters/ch01/1-3.webp",
+      "publicUrl": "assets/chapters/ch01/1-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-3.jpg",
+      "bytes": 266030,
+      "kb": 259.8,
+      "sha256": "a6fcb6fabd8a7880f600d4cd2c7281c144b57254adce506555ddb69d41b6a3b2",
+      "skipped": true
+    },
+    {
+      "id": "1-4",
+      "chapter": "ch01",
+      "title": "老钟表匠旧巷",
+      "targetWebp": "public/assets/chapters/ch01/1-4.webp",
+      "publicUrl": "assets/chapters/ch01/1-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-2",
+        "right-back:1-5",
+        "right:1-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-4.jpg",
+      "bytes": 221284,
+      "kb": 216.1,
+      "sha256": "2358423669b3a91ce835cf150730d8593e10144bdf4e775c4bbce115ee416321",
+      "skipped": true
+    },
+    {
+      "id": "1-5",
+      "chapter": "ch01",
+      "title": "北门值守哨亭",
+      "targetWebp": "public/assets/chapters/ch01/1-5.webp",
+      "publicUrl": "assets/chapters/ch01/1-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-4",
+        "right:1-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-5.jpg",
+      "bytes": 218046,
+      "kb": 212.9,
+      "sha256": "f4fafcc24f6aa5879a4f5850f718a3dd63bc3a865c84915b530db50ce62762ae",
+      "skipped": true
+    },
+    {
+      "id": "1-6",
+      "chapter": "ch01",
+      "title": "北门铁闸广场",
+      "targetWebp": "public/assets/chapters/ch01/1-6.webp",
+      "publicUrl": "assets/chapters/ch01/1-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-4",
+        "left-back:1-5",
+        "right:ch02"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-6.jpg",
+      "bytes": 204032,
+      "kb": 199.2,
+      "sha256": "447d2483e0944fc1d8dc7d556d78945b465882cfec3e43ca6e106113cec79f68",
+      "skipped": true
+    },
+    {
+      "id": "2-1",
+      "chapter": "ch02",
+      "title": "林间岔路口",
+      "targetWebp": "public/assets/chapters/ch02/2-1.webp",
+      "publicUrl": "assets/chapters/ch02/2-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-4",
+        "back-left:2-3",
+        "right:2-2",
+        "back-right:2-5"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-1.jpg",
+      "bytes": 258134,
+      "kb": 252.1,
+      "sha256": "f7d1c7414c54006072cf2b9d64ba7d9f9b3a25bf04c52ec93041dbfef2ec24ba",
+      "skipped": true
+    },
+    {
+      "id": "2-2",
+      "chapter": "ch02",
+      "title": "溪流断桥西岸",
+      "targetWebp": "public/assets/chapters/ch02/2-2.webp",
+      "publicUrl": "assets/chapters/ch02/2-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1",
+        "right:east-bank"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-2.jpg",
+      "bytes": 256446,
+      "kb": 250.4,
+      "sha256": "ee5eb188d9a20285e3eeb293b3e1fdc06afaa040ac629bcdae7bfdaa6d0aa2eb",
+      "skipped": true
+    },
+    {
+      "id": "2-3",
+      "chapter": "ch02",
+      "title": "古柳悬崖树洞",
+      "targetWebp": "public/assets/chapters/ch02/2-3.webp",
+      "publicUrl": "assets/chapters/ch02/2-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-3.jpg",
+      "bytes": 216992,
+      "kb": 211.9,
+      "sha256": "fb9da15fbaf94fa4b6d4b4f5beba31943ca09fa58aea9472595fa9cdd6a5f3fa",
+      "skipped": true
+    },
+    {
+      "id": "2-4",
+      "chapter": "ch02",
+      "title": "大卫的旧木营地",
+      "targetWebp": "public/assets/chapters/ch02/2-4.webp",
+      "publicUrl": "assets/chapters/ch02/2-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "right:2-1"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-4.jpg",
+      "bytes": 211038,
+      "kb": 206.1,
+      "sha256": "06d8ae0036d60dc30d9a31648a112a8dcc1cb697289bf15a97b3a56ad677d345",
+      "skipped": true
+    },
+    {
+      "id": "2-5",
+      "chapter": "ch02",
+      "title": "精灵微型邮局",
+      "targetWebp": "public/assets/chapters/ch02/2-5.webp",
+      "publicUrl": "assets/chapters/ch02/2-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1",
+        "right:2-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-5.jpg",
+      "bytes": 223344,
+      "kb": 218.1,
+      "sha256": "e9fd18e08426bb1388c806d06406fe78b52abce83031d15aceacbe22897601d3",
+      "skipped": true
+    },
+    {
+      "id": "2-6",
+      "chapter": "ch02",
+      "title": "树根档案室底层",
+      "targetWebp": "public/assets/chapters/ch02/2-6.webp",
+      "publicUrl": "assets/chapters/ch02/2-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-5",
+        "up:2-7"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-6.jpg",
+      "bytes": 245038,
+      "kb": 239.3,
+      "quality": 79,
+      "sha256": "a0752e75d883f9610402b931ce8fc3507034fb849e24fb039109b661713bef1a"
+    },
+    {
+      "id": "2-7",
+      "chapter": "ch02",
+      "title": "树根档案室高架回廊",
+      "targetWebp": "public/assets/chapters/ch02/2-7.webp",
+      "publicUrl": "assets/chapters/ch02/2-7.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-7.jpg",
+      "bytes": 238800,
+      "kb": 233.2,
+      "sha256": "d19b13936bc7f591cb50cebae873c31977be0dc468c66687e882685f7601fce2",
+      "skipped": true
+    },
+    {
+      "id": "3-1",
+      "chapter": "ch03",
+      "title": "水道竖井入口",
+      "targetWebp": "public/assets/chapters/ch03/3-1.webp",
+      "publicUrl": "assets/chapters/ch03/3-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-2",
+        "right:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-1.jpg",
+      "bytes": 220382,
+      "kb": 215.2,
+      "sha256": "b6b4f0b8a335e118b664953b8dcb72cb8fa9e12b16d44d12189371f282d965e7",
+      "skipped": true
+    },
+    {
+      "id": "3-2",
+      "chapter": "ch03",
+      "title": "沉砂滤网蓄水池",
+      "targetWebp": "public/assets/chapters/ch03/3-2.webp",
+      "publicUrl": "assets/chapters/ch03/3-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-1",
+        "right:3-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-2.jpg",
+      "bytes": 253034,
+      "kb": 247.1,
+      "sha256": "94d1f482c4c37336a9e31320266b4d9d897858cb048fdaa19f0e65ae689425b0",
+      "skipped": true
+    },
+    {
+      "id": "3-3",
+      "chapter": "ch03",
+      "title": "中央分流阀大厅",
+      "targetWebp": "public/assets/chapters/ch03/3-3.webp",
+      "publicUrl": "assets/chapters/ch03/3-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-1",
+        "back-left:3-4",
+        "back-right:3-5",
+        "right:3-7"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-3.jpg",
+      "bytes": 218928,
+      "kb": 213.8,
+      "sha256": "506d196c91ae9b4430e3ca1bf7c3cd5388f4ad14a3bc8bee1c67add9e466830d",
+      "skipped": true
+    },
+    {
+      "id": "3-4",
+      "chapter": "ch03",
+      "title": "芙丽达测绘工作台",
+      "targetWebp": "public/assets/chapters/ch03/3-4.webp",
+      "publicUrl": "assets/chapters/ch03/3-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-4.jpg",
+      "bytes": 180590,
+      "kb": 176.4,
+      "sha256": "ca3c6548d3650120d513afd174710df7da5b1817a2a7e2281b9a2e789de45548",
+      "skipped": true
+    },
+    {
+      "id": "3-5",
+      "chapter": "ch03",
+      "title": "蒸汽压力机房",
+      "targetWebp": "public/assets/chapters/ch03/3-5.webp",
+      "publicUrl": "assets/chapters/ch03/3-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-5.jpg",
+      "bytes": 205280,
+      "kb": 200.5,
+      "quality": 84,
+      "sha256": "07c5f8945334086cf74edcdc3680808aaaa36cad83eb8a5fb3df3eb44ddaa68b"
+    },
+    {
+      "id": "3-6",
+      "chapter": "ch03",
+      "title": "暗渠回流涵洞",
+      "targetWebp": "public/assets/chapters/ch03/3-6.webp",
+      "publicUrl": "assets/chapters/ch03/3-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-6.jpg",
+      "bytes": 244834,
+      "kb": 239.1,
+      "quality": 84,
+      "sha256": "e2290ae507aabe8579f193d525ea3cfc8631a439d42b3682259e5294c7b4ed4b"
+    },
+    {
+      "id": "3-7",
+      "chapter": "ch03",
+      "title": "通往雾谷的升降水闸",
+      "targetWebp": "public/assets/chapters/ch03/3-7.webp",
+      "publicUrl": "assets/chapters/ch03/3-7.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3",
+        "right:ch04"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-7.jpg",
+      "bytes": 216094,
+      "kb": 211.0,
+      "quality": 84,
+      "sha256": "569b810d632dd951b6f3b521186a5b1906168c81e67d372818a0cb547a0d2ea8"
+    }
+  ],
+  "byId": {
+    "1-1": {
+      "id": "1-1",
+      "chapter": "ch01",
+      "title": "希尔达阁楼卧室",
+      "targetWebp": "public/assets/chapters/ch01/1-1.webp",
+      "publicUrl": "assets/chapters/ch01/1-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "right:1-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-1.jpg",
+      "bytes": 214298,
+      "kb": 209.3,
+      "sha256": "44f69a4ca9b89284ada52a9ede0212723f71aa68b7958c309c3476f7ef42259d",
+      "skipped": true
+    },
+    "1-2": {
+      "id": "1-2",
+      "chapter": "ch01",
+      "title": "妈妈的温暖客厅",
+      "targetWebp": "public/assets/chapters/ch01/1-2.webp",
+      "publicUrl": "assets/chapters/ch01/1-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-1",
+        "back:1-3",
+        "right:1-4"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-2.jpg",
+      "bytes": 214142,
+      "kb": 209.1,
+      "sha256": "a754d6f1bf5e0bf5e2e2809c5509c84b7491c0a1d294b0a25c8941ed30559528",
+      "skipped": true
+    },
+    "1-3": {
+      "id": "1-3",
+      "chapter": "ch01",
+      "title": "屋后雨棚小院",
+      "targetWebp": "public/assets/chapters/ch01/1-3.webp",
+      "publicUrl": "assets/chapters/ch01/1-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-3.jpg",
+      "bytes": 266030,
+      "kb": 259.8,
+      "sha256": "a6fcb6fabd8a7880f600d4cd2c7281c144b57254adce506555ddb69d41b6a3b2",
+      "skipped": true
+    },
+    "1-4": {
+      "id": "1-4",
+      "chapter": "ch01",
+      "title": "老钟表匠旧巷",
+      "targetWebp": "public/assets/chapters/ch01/1-4.webp",
+      "publicUrl": "assets/chapters/ch01/1-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-2",
+        "right-back:1-5",
+        "right:1-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-4.jpg",
+      "bytes": 221284,
+      "kb": 216.1,
+      "sha256": "2358423669b3a91ce835cf150730d8593e10144bdf4e775c4bbce115ee416321",
+      "skipped": true
+    },
+    "1-5": {
+      "id": "1-5",
+      "chapter": "ch01",
+      "title": "北门值守哨亭",
+      "targetWebp": "public/assets/chapters/ch01/1-5.webp",
+      "publicUrl": "assets/chapters/ch01/1-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-4",
+        "right:1-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-5.jpg",
+      "bytes": 218046,
+      "kb": 212.9,
+      "sha256": "f4fafcc24f6aa5879a4f5850f718a3dd63bc3a865c84915b530db50ce62762ae",
+      "skipped": true
+    },
+    "1-6": {
+      "id": "1-6",
+      "chapter": "ch01",
+      "title": "北门铁闸广场",
+      "targetWebp": "public/assets/chapters/ch01/1-6.webp",
+      "publicUrl": "assets/chapters/ch01/1-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:1-4",
+        "left-back:1-5",
+        "right:ch02"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch01/1-6.jpg",
+      "bytes": 204032,
+      "kb": 199.2,
+      "sha256": "447d2483e0944fc1d8dc7d556d78945b465882cfec3e43ca6e106113cec79f68",
+      "skipped": true
+    },
+    "2-1": {
+      "id": "2-1",
+      "chapter": "ch02",
+      "title": "林间岔路口",
+      "targetWebp": "public/assets/chapters/ch02/2-1.webp",
+      "publicUrl": "assets/chapters/ch02/2-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-4",
+        "back-left:2-3",
+        "right:2-2",
+        "back-right:2-5"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-1.jpg",
+      "bytes": 258134,
+      "kb": 252.1,
+      "sha256": "f7d1c7414c54006072cf2b9d64ba7d9f9b3a25bf04c52ec93041dbfef2ec24ba",
+      "skipped": true
+    },
+    "2-2": {
+      "id": "2-2",
+      "chapter": "ch02",
+      "title": "溪流断桥西岸",
+      "targetWebp": "public/assets/chapters/ch02/2-2.webp",
+      "publicUrl": "assets/chapters/ch02/2-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1",
+        "right:east-bank"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-2.jpg",
+      "bytes": 256446,
+      "kb": 250.4,
+      "sha256": "ee5eb188d9a20285e3eeb293b3e1fdc06afaa040ac629bcdae7bfdaa6d0aa2eb",
+      "skipped": true
+    },
+    "2-3": {
+      "id": "2-3",
+      "chapter": "ch02",
+      "title": "古柳悬崖树洞",
+      "targetWebp": "public/assets/chapters/ch02/2-3.webp",
+      "publicUrl": "assets/chapters/ch02/2-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-3.jpg",
+      "bytes": 216992,
+      "kb": 211.9,
+      "sha256": "fb9da15fbaf94fa4b6d4b4f5beba31943ca09fa58aea9472595fa9cdd6a5f3fa",
+      "skipped": true
+    },
+    "2-4": {
+      "id": "2-4",
+      "chapter": "ch02",
+      "title": "大卫的旧木营地",
+      "targetWebp": "public/assets/chapters/ch02/2-4.webp",
+      "publicUrl": "assets/chapters/ch02/2-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "right:2-1"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-4.jpg",
+      "bytes": 211038,
+      "kb": 206.1,
+      "sha256": "06d8ae0036d60dc30d9a31648a112a8dcc1cb697289bf15a97b3a56ad677d345",
+      "skipped": true
+    },
+    "2-5": {
+      "id": "2-5",
+      "chapter": "ch02",
+      "title": "精灵微型邮局",
+      "targetWebp": "public/assets/chapters/ch02/2-5.webp",
+      "publicUrl": "assets/chapters/ch02/2-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-1",
+        "right:2-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-5.jpg",
+      "bytes": 223344,
+      "kb": 218.1,
+      "sha256": "e9fd18e08426bb1388c806d06406fe78b52abce83031d15aceacbe22897601d3",
+      "skipped": true
+    },
+    "2-6": {
+      "id": "2-6",
+      "chapter": "ch02",
+      "title": "树根档案室底层",
+      "targetWebp": "public/assets/chapters/ch02/2-6.webp",
+      "publicUrl": "assets/chapters/ch02/2-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-5",
+        "up:2-7"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-6.jpg",
+      "bytes": 245038,
+      "kb": 239.3,
+      "quality": 79,
+      "sha256": "a0752e75d883f9610402b931ce8fc3507034fb849e24fb039109b661713bef1a"
+    },
+    "2-7": {
+      "id": "2-7",
+      "chapter": "ch02",
+      "title": "树根档案室高架回廊",
+      "targetWebp": "public/assets/chapters/ch02/2-7.webp",
+      "publicUrl": "assets/chapters/ch02/2-7.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:2-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch02/2-7.jpg",
+      "bytes": 238800,
+      "kb": 233.2,
+      "sha256": "d19b13936bc7f591cb50cebae873c31977be0dc468c66687e882685f7601fce2",
+      "skipped": true
+    },
+    "3-1": {
+      "id": "3-1",
+      "chapter": "ch03",
+      "title": "水道竖井入口",
+      "targetWebp": "public/assets/chapters/ch03/3-1.webp",
+      "publicUrl": "assets/chapters/ch03/3-1.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-2",
+        "right:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-1.jpg",
+      "bytes": 220382,
+      "kb": 215.2,
+      "sha256": "b6b4f0b8a335e118b664953b8dcb72cb8fa9e12b16d44d12189371f282d965e7",
+      "skipped": true
+    },
+    "3-2": {
+      "id": "3-2",
+      "chapter": "ch03",
+      "title": "沉砂滤网蓄水池",
+      "targetWebp": "public/assets/chapters/ch03/3-2.webp",
+      "publicUrl": "assets/chapters/ch03/3-2.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-1",
+        "right:3-6"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-2.jpg",
+      "bytes": 253034,
+      "kb": 247.1,
+      "sha256": "94d1f482c4c37336a9e31320266b4d9d897858cb048fdaa19f0e65ae689425b0",
+      "skipped": true
+    },
+    "3-3": {
+      "id": "3-3",
+      "chapter": "ch03",
+      "title": "中央分流阀大厅",
+      "targetWebp": "public/assets/chapters/ch03/3-3.webp",
+      "publicUrl": "assets/chapters/ch03/3-3.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-1",
+        "back-left:3-4",
+        "back-right:3-5",
+        "right:3-7"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-3.jpg",
+      "bytes": 218928,
+      "kb": 213.8,
+      "sha256": "506d196c91ae9b4430e3ca1bf7c3cd5388f4ad14a3bc8bee1c67add9e466830d",
+      "skipped": true
+    },
+    "3-4": {
+      "id": "3-4",
+      "chapter": "ch03",
+      "title": "芙丽达测绘工作台",
+      "targetWebp": "public/assets/chapters/ch03/3-4.webp",
+      "publicUrl": "assets/chapters/ch03/3-4.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-4.jpg",
+      "bytes": 180590,
+      "kb": 176.4,
+      "sha256": "ca3c6548d3650120d513afd174710df7da5b1817a2a7e2281b9a2e789de45548",
+      "skipped": true
+    },
+    "3-5": {
+      "id": "3-5",
+      "chapter": "ch03",
+      "title": "蒸汽压力机房",
+      "targetWebp": "public/assets/chapters/ch03/3-5.webp",
+      "publicUrl": "assets/chapters/ch03/3-5.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-5.jpg",
+      "bytes": 205280,
+      "kb": 200.5,
+      "quality": 84,
+      "sha256": "07c5f8945334086cf74edcdc3680808aaaa36cad83eb8a5fb3df3eb44ddaa68b"
+    },
+    "3-6": {
+      "id": "3-6",
+      "chapter": "ch03",
+      "title": "暗渠回流涵洞",
+      "targetWebp": "public/assets/chapters/ch03/3-6.webp",
+      "publicUrl": "assets/chapters/ch03/3-6.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-2"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-6.jpg",
+      "bytes": 244834,
+      "kb": 239.1,
+      "quality": 84,
+      "sha256": "e2290ae507aabe8579f193d525ea3cfc8631a439d42b3682259e5294c7b4ed4b"
+    },
+    "3-7": {
+      "id": "3-7",
+      "chapter": "ch03",
+      "title": "通往雾谷的升降水闸",
+      "targetWebp": "public/assets/chapters/ch03/3-7.webp",
+      "publicUrl": "assets/chapters/ch03/3-7.webp",
+      "width": 1600,
+      "height": 900,
+      "exits": [
+        "left:3-3",
+        "right:ch04"
+      ],
+      "status": "ready",
+      "rawPath": "tools/art-pipeline/raw/ch03/3-7.jpg",
+      "bytes": 216094,
+      "kb": 211.0,
+      "quality": 84,
+      "sha256": "569b810d632dd951b6f3b521186a5b1906168c81e67d372818a0cb547a0d2ea8"
+    }
+  }
+}

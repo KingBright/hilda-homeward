@@ -1,0 +1,257 @@
+{
+  "owner": "art-worlds-b",
+  "chapters": ["ch04", "ch05", "ch06"],
+  "count": 27,
+  "styleBible": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene",
+  "targetSpec": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9",
+    "targetSizeKB": [120, 260]
+  },
+  "items": [
+    {
+      "id": "4-1",
+      "chapter": "ch04",
+      "title": "雾谷南站台",
+      "targetWebp": "public/assets/chapters/ch04/4-1.webp",
+      "rawPath": "tools/art-pipeline/raw/4-1.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Mist Valley South Cable Car Station perched high above a vast sea of pale blue-white mountain fog: weathered Nordic timber and mossy granite station pavilion with pitched slate roof, massive iron overhead pulley wheel, taut steel cables stretching across the misty gorge, silhouette of a vintage ochre-yellow cable car cabin beside the boarding dock, warm amber oil lanterns glowing against cool slate-teal misty pine peaks in the far distance. Bottom 26% is a clean continuous walkable 2.5D timber-and-stone station platform with natural open exits on the left and right and subtle foreground framing foliage at the far edges."
+    },
+    {
+      "id": "4-2",
+      "chapter": "ch04",
+      "title": "索道配重塔底层",
+      "targetWebp": "public/assets/chapters/ch04/4-2.webp",
+      "rawPath": "tools/art-pipeline/raw/4-2.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Lower interior chamber of a monumental Nordic wood-and-stone cableway counterweight tower: massive timber A-frame beams rising into shadowy rafters, a colossal twin-arm wrought-iron balance beam scale suspended centrally with heavy iron chains and carved granite counterweight blocks, tall arched windows letting in pale silver-blue mountain mist contrasting with warm amber wall lanterns on stone pillars. Bottom 25% is a clean continuous walkable 2.5D worn flagstone floor with open arched doorways on the left and right."
+    },
+    {
+      "id": "4-3",
+      "chapter": "ch04",
+      "title": "悬崖缆车检修室",
+      "targetWebp": "public/assets/chapters/ch04/4-3.webp",
+      "rawPath": "tools/art-pipeline/raw/4-3.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Clifftop cable car maintenance workshop inside a cozy Nordic timber-framed mountain chalet: wide multipaned windows across the back wall looking out over a luminous sea of swirling pale clouds and jagged pine peaks, warm wooden tool wall neatly hung with wrenches and coils of cable, sturdy iron rack holding graduated cast-iron calibration weights, gleaming brass long-spout oil can on a wooden workbench, warm hanging workshop lamps. Bottom 25% is a clean continuous walkable 2.5D planked wooden floor with open doorways on the left and right."
+    },
+    {
+      "id": "4-4",
+      "chapter": "ch04",
+      "title": "云雾渡口北岸",
+      "targetWebp": "public/assets/chapters/ch04/4-4.webp",
+      "rawPath": "tools/art-pipeline/raw/4-4.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Tranquil northern cliffside mist landing shrouded in pale silver-teal fog: an ancient weathered Nordic wooden archway hung with patinated verdigris bronze wind chimes gently swaying, gnarled mountain pines clinging to craggy cliffs, drifting cloud banks below, and a mossy carved stone staircase ascending toward a dark atmospheric cavern mouth on the right with flecks of glowing moss. Bottom 26% is a clean continuous walkable 2.5D wet flagstone landing and stone path connecting left dock to right cave entrance."
+    },
+    {
+      "id": "4-5",
+      "chapter": "ch04",
+      "title": "发光苔藓溶洞",
+      "targetWebp": "public/assets/chapters/ch04/4-5.webp",
+      "rawPath": "tools/art-pipeline/raw/4-5.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Enchanted subterranean Nordic limestone cavern glowing with lush drapes of emerald-cyan bioluminescent moss across stalactites and rock vaults, clusters of translucent faceted natural crystal prisms catching soft mint-turquoise light, shallow crystal-clear underground brook reflecting the bioluminescence, layered rocky depth into distant grotto arches. Bottom 26% is a clean continuous walkable 2.5D flat limestone ledge and stepping-stone path running from left to right."
+    },
+    {
+      "id": "4-6",
+      "chapter": "ch04",
+      "title": "古代岩画回廊",
+      "targetWebp": "public/assets/chapters/ch04/4-6.webp",
+      "rawPath": "tools/art-pipeline/raw/4-6.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Tall vaulted subterranean rock gallery carved with ancient Nordic folkloric petroglyphs and warm ochre-and-chalk wall murals depicting gentle stone trolls, crescent moons, stars, and mountain rivers across the soaring cliff face; recessed carved stone lantern niches spaced along the wall, faint emerald glowing moss along upper crevices, layered stone arches in foreground and depth. Bottom 25% is a clean continuous walkable 2.5D smooth carved stone corridor floor connecting left and right rocky archways."
+    },
+    {
+      "id": "4-7",
+      "chapter": "ch04",
+      "title": "小巨魔藏身石窟",
+      "targetWebp": "public/assets/chapters/ch04/4-7.webp",
+      "rawPath": "tools/art-pipeline/raw/4-7.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Quiet sheltered alcove tucked inside a mountain rock grotto shielded from wind: nestled in a curved sandstone hollow is a cozy warm bed of dry golden straw and dried ferns, right beside a flat smooth carved stone pedestal ready to hold a glowing lantern; subtle emerald moss trails near the cool upper vault contrasting with warm ochre tones in the sheltered hollow, stacked smooth river pebbles along the corner. Bottom 26% is a clean continuous walkable 2.5D dry cave floor with natural rocky passages on left and right."
+    },
+    {
+      "id": "4-8",
+      "chapter": "ch04",
+      "title": "回声石林祭坛",
+      "targetWebp": "public/assets/chapters/ch04/4-8.webp",
+      "rawPath": "tools/art-pipeline/raw/4-8.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Ancient circular standing-stone sanctuary open to a dramatic rift in night clouds revealing a deep indigo Nordic starry sky and pale silver moonlight: arranged in a gentle arc across the midground are five distinct tall resonant monolith stones with subtle acoustic flutes and faintly glowing turquoise runic veins like an ancient stone lithophone, ringed by weathered standing stones, mossy mountain crags, and silver mist. Bottom 27% is an open continuous walkable 2.5D circular flagstone altar plaza with clear left and right trails."
+    },
+    {
+      "id": "5-1",
+      "chapter": "ch05",
+      "title": "钟楼正门石阶",
+      "targetWebp": "public/assets/chapters/ch05/5-1.webp",
+      "rawPath": "tools/art-pipeline/raw/5-1.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Rainy night forecourt at the base of the colossal Northern Mountain Water-Clock Tower: towering ancient weathered granite tower masonry rising vertically out of frame, massive stone buttresses, glistening rain-flooded wide stone steps with shallow overflowing rainwater streams, silhouette of a monumental arched ironbound tower portal framed by warm amber wall-mounted storm lanterns, diagonal silver rain against deep slate-navy storm clouds. Bottom 26% is a continuous walkable 2.5D rain-slick granite forecourt and steps leading cleanly left to right."
+    },
+    {
+      "id": "5-2",
+      "chapter": "ch05",
+      "title": "大门齿轮机械墙",
+      "targetWebp": "public/assets/chapters/ch05/5-2.webp",
+      "rawPath": "tools/art-pipeline/raw/5-2.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Recessed stone clockwork vestibule right beside the monumental entrance gate of the Water-Clock Tower: built into the towering granite wall is an intricate three-axis brass gear socket wall with engraved concentric bronze degree dials, heavy iron counterweight door lever handle, copper oil feed pipes, and warm amber oil sconces casting highlights on damp stone arches and verdigris bronze. Bottom 25% is a clean continuous walkable 2.5D stone vestibule floor with iron drain grates and open archways left and right."
+    },
+    {
+      "id": "5-3",
+      "chapter": "ch05",
+      "title": "一楼钟摆大厅",
+      "targetWebp": "public/assets/chapters/ch05/5-3.webp",
+      "rawPath": "tools/art-pipeline/raw/5-3.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Grand cathedral-like ground floor Pendulum Hall inside the giant Nordic Water-Clock Tower: soaring vaulted stone arches, tall narrow lancet windows showing blue rainy night, a monumental suspended antique brass pendulum with a gleaming lenticular bob hanging at center above a wide sweeping inlaid cream-and-slate marble arc scale on the floor, warm amber wall sconces illuminating towering masonry pillars and brass linkages. Bottom 25% is a clean continuous walkable 2.5D inlaid marble hall floor with wide arched exits left and right."
+    },
+    {
+      "id": "5-4",
+      "chapter": "ch05",
+      "title": "二楼维修工坊",
+      "targetWebp": "public/assets/chapters/ch05/5-4.webp",
+      "rawPath": "tools/art-pipeline/raw/5-4.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Warm second-floor clockmaker maintenance workshop inside the stone Water-Clock Tower: floor-to-ceiling wooden parts shelves brimming with brass gears, pinions, and springs; sturdy timber carpentry workbench with tools, rolled bolts of thick cream wool felt cloth for sound muffling, brass calipers, and low-hanging warm golden pendant lamps casting cozy amber light against cool slate-stone arches and rain-streaked arched window. Bottom 25% is a clean continuous walkable 2.5D oiled timber floor with doorways left and right."
+    },
+    {
+      "id": "5-5",
+      "chapter": "ch05",
+      "title": "三楼水钟蓄水槽",
+      "targetWebp": "public/assets/chapters/ch05/5-5.webp",
+      "rawPath": "tools/art-pipeline/raw/5-5.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Third-floor Hydraulic Cistern Chamber inside the Nordic Water-Clock Tower: towering riveted glass-and-bronze transparent water column tanks glowing with swirling turquoise mountain water, cascades flowing through clear overhead aqueduct conduits into stone basins, four oversized gleaming brass bypass valve handwheels arranged cleanly along a heavy copper manifold wall, misty spray lit by warm amber bulkhead lamps. Bottom 25% is a continuous walkable 2.5D riveted iron-and-stone gallery deck connecting left and right arched doorways."
+    },
+    {
+      "id": "5-6",
+      "chapter": "ch05",
+      "title": "四楼音律报时室",
+      "targetWebp": "public/assets/chapters/ch05/5-6.webp",
+      "rawPath": "tools/art-pipeline/raw/5-6.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Fourth-floor Musical Chime Chamber of the ancient Water-Clock Tower: massive pinned antique bronze music-box drum cylinder and tuned brass resonant comb resting on carved oak trestles at center, graceful abstract musical-stave and Nordic wave murals painted across the curved stone walls, tall narrow gothic arched windows letting beams of cool silver-blue moonlight slant diagonally across floating dust motes and warm burnished bronze. Bottom 25% is a clean continuous walkable 2.5D aged oak parquet floor with arched exits left and right."
+    },
+    {
+      "id": "5-7",
+      "chapter": "ch05",
+      "title": "外墙悬空检修廊",
+      "targetWebp": "public/assets/chapters/ch05/5-7.webp",
+      "rawPath": "tools/art-pipeline/raw/5-7.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Vertiginous exterior stone maintenance catwalk clinging to the outside masonry wall of the giant Water-Clock Tower high above a stormy Nordic mountain valley: pouring wind-driven rain, a dramatic foaming waterfall spillway gushing from a carved stone sluice spout into the misty canyon abyss below, dark pine ridges and swirling storm clouds far in the distance, warm brass storm lanterns glowing along the wet stone wall. Bottom 26% is a continuous walkable 2.5D wet stone ledge walkway with weathered low iron railing connecting left and right tower doors."
+    },
+    {
+      "id": "5-8",
+      "chapter": "ch05",
+      "title": "五楼机械心脏中枢",
+      "targetWebp": "public/assets/chapters/ch05/5-8.webp",
+      "rawPath": "tools/art-pipeline/raw/5-8.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Fifth-floor Mechanical Heart control chamber at the grand core of the Water-Clock Tower: an awe-inspiring vaulted hall dominated by an enormous spoked golden-brass resonance flywheel ringed by interlocking planetary gears, copper steam conduits venting soft amber-lit plumes of steam, dual symmetrical wrought-iron control levers and gleaming ivory-faced brass pressure gauges flanking the center, dramatic warm furnace-gold light contrasting with towering slate-blue stone vaults. Bottom 25% is a clean continuous walkable 2.5D stone-and-brass control platform with open passages left and right."
+    },
+    {
+      "id": "5-9",
+      "chapter": "ch05",
+      "title": "顶层钟舌回音穹顶",
+      "targetWebp": "public/assets/chapters/ch05/5-9.webp",
+      "rawPath": "tools/art-pipeline/raw/5-9.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Topmost Bell Echo Dome inside the summit belfry of the Water-Clock Tower: soaring curved Nordic oak-rafter and stone cupola ceiling, an immense suspended antique patinated-bronze great bell hanging dramatically at center with its heavy clapper beneath, flanked by elevated wooden pulley rigging gantries, rope tackle, and tall louvered storm shutters letting in rain-mist and pale distant storm glow balanced by warm hanging lanterns. Bottom 25% is a clean continuous walkable 2.5D heavy timber belfry floor with left spiral stair opening and right storm hatch exit."
+    },
+    {
+      "id": "6-1",
+      "chapter": "ch06",
+      "title": "钟楼塔顶西露台",
+      "targetWebp": "public/assets/chapters/ch06/6-1.webp",
+      "rawPath": "tools/art-pipeline/raw/6-1.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Western stone parapet terrace atop the Water-Clock Tower during the peak of a dramatic Nordic thunderstorm: torrential diagonal rain lashing dark wet granite battlements, sturdy wrought-iron mooring anchor rings bolted solidly into the parapet masonry, jagged fork of pale silver-violet lightning tearing across towering indigo storm clouds over distant mountain peaks, subtle warm amber glow spilling from the belfry door on the left. Bottom 26% is a continuous walkable 2.5D rain-slick stone terrace connecting left storm door to right ascending roof steps."
+    },
+    {
+      "id": "6-2",
+      "chapter": "ch06",
+      "title": "雷雨屋脊断梁处",
+      "targetWebp": "public/assets/chapters/ch06/6-2.webp",
+      "rawPath": "tools/art-pipeline/raw/6-2.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Perilous storm-battered pitched blue-grey slate-tile rooftop ridge high atop the ancient tower: wet glistening Nordic roof shingles, a dramatic splintered oak roof beam and gaping storm-torn timber truss in the upper gable, windswept curtains of pouring rain and swirling dark indigo thunderclouds illuminated by cold distant lightning flashes over jagged mountain peaks. Bottom 26% is a clean continuous walkable 2.5D broad ridge-crest slate-and-plank rooftop walkway linking left and right paths."
+    },
+    {
+      "id": "6-3",
+      "chapter": "ch06",
+      "title": "废旧风向信标台",
+      "targetWebp": "public/assets/chapters/ch06/6-3.webp",
+      "rawPath": "tools/art-pipeline/raw/6-3.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Weathered high-altitude wind-vane and optical beacon platform perched on the clock tower rooftop: rising prominently in the midground is an antique brass-and-glass Fresnel condenser lens beacon tower mounted on a swiveling wrought-iron frame with a low brass turning handwheel and weathered iron railings, howling rain streaks and spinning weathervane against dramatic deep indigo storm clouds beginning to thin along the far eastern edge. Bottom 26% is a clean continuous walkable 2.5D stone-and-iron rooftop platform with open exits left and right."
+    },
+    {
+      "id": "6-4",
+      "chapter": "ch06",
+      "title": "东侧避雷针塔尖",
+      "targetWebp": "public/assets/chapters/ch06/6-4.webp",
+      "rawPath": "tools/art-pipeline/raw/6-4.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Eastern lightning-rod pinnacle spire of the towering Nordic clock tower at the turning point as the tempest begins to break: a soaring ornamental wrought-iron and copper lightning spire crowned with glowing residual cyan-white electric arc sparks, braided copper grounding cables swaying in the wind, retreating deep-indigo thunderclouds peeling open to reveal a faint luminous silver-blue edge of pre-dawn sky. Bottom 26% is a continuous walkable 2.5D high stone spire parapet deck linking left iron bridge to right descending stone steps."
+    },
+    {
+      "id": "6-5",
+      "chapter": "ch06",
+      "title": "沃夫云端栖息崖",
+      "targetWebp": "public/assets/chapters/ch06/6-5.webp",
+      "rawPath": "tools/art-pipeline/raw/6-5.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Peaceful high-altitude Nordic alpine grassy cliff meadow rising cleanly above a boundless luminous sea of soft billowing clouds after the storm: crisp tranquil morning air with the first pearlescent pale-rose and silver-white glow of pre-dawn breaking along the distant jagged mountain skyline, soft windswept alpine grasses, rounded mossy cliff boulders, gentle warm breeze wisps across the open sky. Bottom 27% is a clean continuous walkable 2.5D soft grassy-and-stone cliff meadow path leading smoothly left to right."
+    },
+    {
+      "id": "6-6",
+      "chapter": "ch06",
+      "title": "黎明山脊入口",
+      "targetWebp": "public/assets/chapters/ch06/6-6.webp",
+      "rawPath": "tools/art-pipeline/raw/6-6.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Entrance to a sweeping Nordic mountain ridge trail as pale dawn mist dissolves in soft ribbons across layered pine valleys: standing clearly in the midground is the first ornate dark wrought-iron stormproof ridge streetlamp with clear unlit glass panes, beside a mossy stone trail cairn and dewy heather; sky shifting gently from soft twilight periwinkle above to warm peach-amber at the far horizon. Bottom 26% is a clean continuous walkable 2.5D packed-earth and slate mountain path connecting left and right."
+    },
+    {
+      "id": "6-7",
+      "chapter": "ch06",
+      "title": "逆风灯阵西段",
+      "targetWebp": "public/assets/chapters/ch06/6-7.webp",
+      "rawPath": "tools/art-pipeline/raw/6-7.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Windswept western mountain ridge grassy slope illuminated by rising rose-amber dawn light: wind-sculpted Nordic pine trees leaning gracefully in the brisk morning breeze, an iron wind vane perched on a stone cairn, and the second tall wrought-iron stormproof ridge streetlamp standing along the trail, overlooking vast misty fjords and apricot-lavender dawn clouds far below. Bottom 26% is a clean continuous walkable 2.5D grassy flagstone ridge trail stretching smoothly left to right."
+    },
+    {
+      "id": "6-8",
+      "chapter": "ch06",
+      "title": "逆风灯阵中段瞭望台",
+      "targetWebp": "public/assets/chapters/ch06/6-8.webp",
+      "rawPath": "tools/art-pipeline/raw/6-8.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Expansive stone summit overlook terrace along the Nordic mountain ridge at the radiant moment of golden sunrise: the warm golden sun cresting just above distant layered mountain ridges, streaming long honey-amber rays across clearing morning clouds, with the third and fourth wrought-iron stormproof ridge streetlamps standing symmetrically along the low stone overlook wall with gleaming brass fittings. Bottom 26% is a clean continuous walkable 2.5D broad granite overlook terrace with natural pathways left and right."
+    },
+    {
+      "id": "6-9",
+      "chapter": "ch06",
+      "title": "巨魔母子重逢石坪",
+      "targetWebp": "public/assets/chapters/ch06/6-9.webp",
+      "rawPath": "tools/art-pipeline/raw/6-9.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Wide serene stone-paved mountain valley clearing bathed in rich crimson-gold morning sunrise light: majestic Nordic pine forest framing both sides with radiant golden sunbeams filtering through the trees, dewy ferns and wildflowers tucked along warm mossy boulders, and a glowing sunlit valley avenue winding peacefully toward distant red-roofed Nordic cottages. Bottom 27% is a wide open continuous walkable 2.5D sun-drenched flagstone clearing and dirt avenue connecting left and right."
+    },
+    {
+      "id": "6-10",
+      "chapter": "ch06",
+      "title": "晨光中的希尔达之家",
+      "targetWebp": "public/assets/chapters/ch06/6-10.webp",
+      "rawPath": "tools/art-pipeline/raw/6-10.png",
+      "aspectRatio": "16:9",
+      "prompt": "Luke Pearson Hilda inspired Nordic gouache storybook background illustration, warm sepia ink outlines, hand-painted watercolor paper texture, rich layered depth, atmospheric cinematic lighting, no characters, no text, no UI, 16:9 side-view adventure game scene. Cozy sunlit interior of Hilda's Nordic cottage living room on a bright crisp morning: warm golden sunlight streaming through a large curved arched window onto honey-colored wooden floorboards and a handwoven Scandinavian rug, clear azure sky and sunlit pine mountains visible outside; rustic round wooden table in the midground set with a steaming ceramic red teapot, two warm mugs, and a plate of golden pancakes; cozy stone hearth, bookshelves, potted plants, and woven wall tapestries. Bottom 26% is a clean continuous walkable 2.5D sunlit wooden living-room floor with natural open space left and right."
+    }
+  ]
+}

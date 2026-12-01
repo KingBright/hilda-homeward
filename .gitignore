@@ -1,14 +1,32 @@
-.DS_Store
-.venv/
-art-audio-report.json
-acting-report.json
+# Dependencies & Build Outputs
 node_modules/
-__pycache__/
+dist/
+*.tsbuildinfo
+
+# Art Pipeline Raw Inputs & Local Previews
+tools/art-pipeline/raw/
 previews/
-test-report.json
+
+# Test Caches, Coverage & Generated Reports
+coverage/
+.vitest/
+.vite/
+playwright-report/
+test-results/
+*-report.json
 tests/fixtures.json
 tests/failure-state.json
-native-storage-report.json
-regression-report.json
-phaser-contraptions-report.json
 tests/regression-failure-*.json
+
+# Python Virtual Environment & Cache
+.venv/
+__pycache__/
+*.pyc
+
+# Local Environment, Logs & OS Artifacts
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db

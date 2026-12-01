@@ -1,0 +1,1639 @@
+/* ==========================================================================
+   《希尔达：黄昏的回声·归途 V5.0》北欧水粉绘本现代 CSS 设计系统
+   严格遵循 modern-web-guidance:
+   - 原生 <dialog> top-layer + @starting-style + overlay + allow-discrete
+   - dialog:modal & ::backdrop overscroll-behavior: contain
+   - color-mix(in oklab, ...) 避开 oklch 中性色偏红陷阱
+   - @container 容器查询 + dvh/dvw 动态视口 + clamp() (max <= 2.5x min)
+   - prefers-reduced-motion 仅在 no-preference 启用空间位移动画
+   - forced-colors 高对比度与 :focus-visible 清晰轮廓
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+
+  /* 北欧水粉绘本视觉令牌 */
+  --sb-pine-deep: #132b34;
+  --sb-pine-mid: #1f414e;
+  --sb-pine-soft: #2e5968;
+  --sb-parchment: #f6efe1;
+  --sb-parchment-warm: #efe3ca;
+  --sb-parchment-deep: #dfcda9;
+  --sb-ink: #2c1e16;
+  --sb-ink-soft: #5c4637;
+  --sb-amber: #e7a948;
+  --sb-amber-deep: #b87621;
+  --sb-ochre: #cc553d;
+  --sb-moss: #487d5f;
+  --sb-brass: #c99a4c;
+  --sb-brass-dark: #7d5924;
+
+  /* 派生语义色（使用 oklab 避免低色度色相偏移） */
+  --sb-surface-glass: color-mix(in oklab, var(--sb-pine-deep) 78%, transparent);
+  --sb-surface-card: color-mix(in oklab, var(--sb-parchment) 95%, var(--sb-amber) 5%);
+  --sb-surface-card-alt: color-mix(in oklab, var(--sb-parchment-warm) 90%, var(--sb-pine-soft) 10%);
+  --sb-border-ink: color-mix(in oklab, var(--sb-ink) 38%, var(--sb-brass) 62%);
+  --sb-border-brass: color-mix(in oklab, var(--sb-brass) 75%, var(--sb-parchment) 25%);
+  --sb-shadow-soft: 0 12px 32px rgb(10 22 27 / 0.34);
+  --sb-shadow-card: 0 8px 20px rgb(24 16 10 / 0.24);
+
+  /* 冷压水彩纸纹理（轻量内联 SVG 噪点） */
+  --sb-paper-grain: radial-gradient(
+      circle at 18% 20%,
+      rgb(255 248 228 / 0.55) 0%,
+      transparent 48%
+    ),
+    radial-gradient(circle at 84% 78%, rgb(219 194 150 / 0.35) 0%, transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgb(92 70 55 / 0.025) 0 1px,
+      transparent 1px 4px
+    );
+
+  /* 字体与响应字阶（max <= 2.5 * min 满足 WCAG 1.4.4） */
+  --sb-font-display: 'Songti SC', 'Noto Serif SC', 'Hiragino Mincho ProN', Georgia, serif;
+  --sb-font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --sb-text-sm: clamp(0.82rem, 0.78rem + 0.2vw, 0.94rem);
+  --sb-text-base: clamp(0.92rem, 0.88rem + 0.25vw, 1.06rem);
+  --sb-text-lg: clamp(1.1rem, 1rem + 0.55vw, 1.45rem);
+  --sb-text-hero: clamp(1.85rem, 1.4rem + 2vw, 3.2rem);
+
+  --sb-radius-sm: 8px;
+  --sb-radius-md: 14px;
+  --sb-radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: var(--sb-pine-deep);
+  color: var(--sb-ink);
+  font-family: var(--sb-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 焦点环（高对比度 outline + offset） */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--sb-amber);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   应用根容器与 2.5D 舞台层
+   ========================================================================== */
+
+.hilda-app {
+  position: relative;
+  inline-size: 100dvw;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: var(--sb-pine-deep);
+  user-select: none;
+}
+
+.hilda-stage-host {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 1;
+}
+
+.hilda-stage-fallback {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hilda-stage-fallback__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(19 43 52 / 0.25) 0%,
+    transparent 35%,
+    rgb(15 30 38 / 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.hilda-stage-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hilda-stage-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  border: 2px dashed rgb(246 226 177 / 0.55);
+  border-radius: 14px;
+  background: rgb(244 184 96 / 0.12);
+  color: var(--sb-parchment);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.75);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hilda-stage-hotspot:hover,
+.hilda-stage-hotspot.is-pulsing {
+  background: rgb(244 184 96 / 0.28);
+  border-color: #ffe39e;
+}
+
+/* ==========================================================================
+   手绘双线绘本按钮体系（告别生硬黑底按钮）
+   ========================================================================== */
+
+.sb-btn,
+.sb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 12px;
+  border: 2px solid var(--sb-border-ink);
+  font-family: var(--sb-font-ui);
+  font-size: var(--sb-text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 250 236 / 0.45),
+    0 3px 0 rgb(44 30 22 / 0.28);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-btn,
+  .sb-icon-btn {
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.16s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .sb-btn:hover:not(:disabled),
+  .sb-icon-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .sb-btn:active:not(:disabled),
+  .sb-icon-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+.sb-btn:disabled,
+.sb-icon-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.sb-btn-primary {
+  background: linear-gradient(180deg, #e0764a 0%, var(--sb-ochre) 100%);
+  color: #fffaf0;
+  border-color: #6b2919;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 228 196 / 0.35),
+    0 3px 0 rgb(84 30 18 / 0.48);
+}
+
+.sb-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e98256 0%, #d86047 100%);
+}
+
+.sb-btn-accent {
+  background: linear-gradient(180deg, #5d9876 0%, var(--sb-moss) 100%);
+  color: #fffdf7;
+  border-color: #294c38;
+}
+
+.sb-btn-soft {
+  background: var(--sb-surface-card);
+  background-image: var(--sb-paper-grain);
+  color: var(--sb-ink);
+  border-color: var(--sb-border-ink);
+}
+
+.sb-btn-soft:hover:not(:disabled),
+.sb-btn-soft.is-active {
+  background-color: color-mix(in oklab, var(--sb-parchment) 78%, var(--sb-amber) 22%);
+  border-color: var(--sb-amber-deep);
+}
+
+.sb-btn-hud {
+  background: color-mix(in oklab, var(--sb-parchment) 92%, var(--sb-amber) 8%);
+  color: var(--sb-ink);
+  border: 2px solid color-mix(in oklab, var(--sb-ink) 55%, var(--sb-brass) 45%);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.55),
+    0 4px 12px rgb(12 24 30 / 0.36);
+}
+
+.sb-btn-hud.is-active {
+  background: color-mix(in oklab, var(--sb-amber) 86%, var(--sb-parchment) 14%);
+  border-color: var(--sb-ink);
+}
+
+.sb-icon-btn {
+  padding: 0.4rem 0.65rem;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--sb-parchment) 92%, var(--sb-amber) 8%);
+  color: var(--sb-ink);
+}
+
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sb-pine-mid);
+  color: #fef3d9;
+  border: 1.5px solid var(--sb-brass);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sb-code-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sb-amber) 28%, var(--sb-parchment) 72%);
+  color: var(--sb-ink);
+  border: 1px solid var(--sb-amber-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (pointer: coarse) {
+  .sb-btn,
+  .sb-icon-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* ==========================================================================
+   原生 <dialog> Top-Layer 动画（严格遵循 animate-to-from-top-layer）
+   ========================================================================== */
+
+dialog.sb-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--sb-ink);
+  max-inline-size: min(94dvw, 960px);
+  max-block-size: 90dvh;
+  inline-size: min(94dvw, 880px);
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sb-dialog--compact {
+  inline-size: min(92dvw, 560px);
+}
+
+dialog.sb-dialog--workbench {
+  inline-size: min(95dvw, 980px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sb-dialog {
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* 强制限定在 [open] 上设置 display，绝不覆盖关闭态！ */
+dialog.sb-dialog[open] {
+  display: flex;
+}
+
+dialog.sb-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+:is(dialog.sb-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(11 25 32 / 0.68);
+    backdrop-filter: blur(4px);
+
+    @starting-style {
+      background-color: rgb(11 25 32 / 0);
+    }
+  }
+}
+
+dialog.sb-dialog::backdrop {
+  background-color: rgb(11 25 32 / 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sb-dialog,
+  dialog.sb-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.sb-dialog__frame {
+  inline-size: 100%;
+  max-block-size: 88dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-parchment);
+  background-image: var(--sb-paper-grain);
+  border: 3px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--sb-border-brass),
+    inset 0 0 0 6px rgb(255 250 238 / 0.65),
+    var(--sb-shadow-soft);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.sb-dialog--workbench .sb-dialog__frame {
+  background: color-mix(in oklab, var(--sb-parchment-warm) 88%, var(--sb-brass) 12%);
+  border-color: #3a2614;
+  box-shadow:
+    inset 0 0 0 4px #b88940,
+    inset 0 0 0 7px #4d351c,
+    0 18px 42px rgb(6 14 18 / 0.56);
+}
+
+.sb-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--sb-pine-deep) 92%, var(--sb-brass) 8%) 0%,
+    var(--sb-pine-mid) 100%
+  );
+  color: #fdf5e4;
+  border-bottom: 2px solid var(--sb-brass);
+  flex-wrap: wrap;
+}
+
+.sb-dialog__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.sb-dialog__title {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-lg);
+  color: #fff6e0;
+  line-height: 1.25;
+}
+
+.sb-dialog__subtitle {
+  margin: 0.18rem 0 0;
+  font-size: 0.82rem;
+  color: #d6e4e6;
+}
+
+.sb-dialog__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sb-dialog__body {
+  padding: 1rem 1.15rem 1.2rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   标题页（全屏水粉主视觉 + 视差 + 雨丝光尘）
+   ========================================================================== */
+
+.title-screen {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(1rem, 3vw, 3rem);
+  color: #fdf6e6;
+}
+
+.title-screen__bg {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transition: transform 0.25s ease-out;
+}
+
+.title-screen__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    102deg,
+    rgb(14 32 40 / 0.82) 0%,
+    rgb(19 43 52 / 0.52) 45%,
+    rgb(19 43 52 / 0.16) 100%
+  );
+}
+
+.title-screen__rain,
+.title-screen__motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-screen__rain {
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0 28px,
+    rgb(214 235 242 / 0.12) 28px 29px,
+    transparent 29px 64px
+  );
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-screen__rain {
+    animation: titleRainFall 1.8s linear infinite;
+  }
+
+  .title-screen__mote {
+    animation: titleMoteFloat 6s ease-in-out infinite alternate;
+  }
+}
+
+.title-screen__mote {
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe49c 0%, rgb(244 184 96 / 0) 72%);
+  opacity: 0.85;
+}
+
+@keyframes titleRainFall {
+  from {
+    transform: translate3d(0, -24px, 0);
+  }
+  to {
+    transform: translate3d(-14px, 24px, 0);
+  }
+}
+
+@keyframes titleMoteFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate3d(14px, -22px, 0) scale(1.25);
+    opacity: 0.95;
+  }
+}
+
+.title-screen__panel {
+  position: relative;
+  z-index: 2;
+  max-inline-size: min(560px, 92dvw);
+  padding: clamp(1.2rem, 2.5vw, 2.1rem);
+  border-radius: var(--sb-radius-lg);
+  background: color-mix(in oklab, var(--sb-pine-deep) 74%, transparent);
+  backdrop-filter: blur(8px);
+  border: 2.5px solid var(--sb-border-brass);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 245 220 / 0.14),
+    0 18px 46px rgb(6 14 18 / 0.55);
+}
+
+.title-screen__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f6cf7c;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title-screen__heading {
+  margin: 0.45rem 0 0.35rem;
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-hero);
+  line-height: 1.15;
+  color: #fff6e0;
+  text-shadow: 0 3px 14px rgb(9 20 26 / 0.65);
+}
+
+.title-screen__tagline {
+  margin: 0 0 1.15rem;
+  font-size: var(--sb-text-base);
+  line-height: 1.6;
+  color: #e4ecef;
+}
+
+.title-screen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.title-screen__actions .sb-btn {
+  padding: 0.65rem 1.2rem;
+  font-size: var(--sb-text-base);
+}
+
+.title-screen__legacy {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--sb-radius-md);
+  background: color-mix(in oklab, var(--sb-amber) 22%, var(--sb-pine-mid) 78%);
+  border: 1.5px solid var(--sb-amber);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.title-screen__footer {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: #c7d9de;
+}
+
+/* ==========================================================================
+   极简非侵入 HUD 顶栏与四角绘本锚点
+   ========================================================================== */
+
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.55rem, 1.4vw, 1rem);
+}
+
+.hud-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hud-plaque {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--sb-parchment) 93%, var(--sb-amber) 7%);
+  background-image: var(--sb-paper-grain);
+  color: var(--sb-ink);
+  border: 2px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--sb-border-brass),
+    0 6px 16px rgb(9 20 26 / 0.35);
+}
+
+.hud-plaque__chapter {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--sb-pine-deep);
+  color: #fbe5b2;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.hud-plaque__scene {
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-base);
+  font-weight: 700;
+}
+
+.hud-toolbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hud-corner-group {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud-selected-banner {
+  pointer-events: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--sb-pine-deep);
+  color: #fff5df;
+  border: 2px solid var(--sb-amber);
+  box-shadow: var(--sb-shadow-card);
+  font-size: 0.86rem;
+}
+
+.hud-toast {
+  position: fixed;
+  top: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  pointer-events: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: var(--sb-parchment);
+  color: var(--sb-ink);
+  border: 2px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--sb-amber),
+    0 8px 22px rgb(9 20 26 / 0.45);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   角色立绘对话栏（支持 2x2 表情板精准裁切与弹性切换）
+   ========================================================================== */
+
+.dialogue-dock {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.65rem, 2dvh, 1.25rem);
+  transform: translateX(-50%);
+  inline-size: min(94dvw, 840px);
+  z-index: 32;
+  pointer-events: auto;
+  container-type: inline-size;
+}
+
+.dialogue-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-parchment);
+  background-image: var(--sb-paper-grain);
+  color: var(--sb-ink);
+  border: 3px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--sb-border-brass),
+    0 14px 36px rgb(7 18 24 / 0.52);
+}
+
+@container (max-width: 520px) {
+  .dialogue-card {
+    grid-template-columns: 78px 1fr;
+    gap: 0.65rem;
+    padding: 0.7rem 0.85rem;
+  }
+}
+
+.dialogue-portrait-wrap {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--sb-ink);
+  background: #e7d8bc;
+  box-shadow: 0 4px 10px rgb(34 22 14 / 0.28);
+}
+
+.dialogue-portrait-sprite {
+  inline-size: 100%;
+  block-size: 100%;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialogue-portrait-sprite.is-popping {
+    animation: expressionPop 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+  }
+}
+
+@keyframes expressionPop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.dialogue-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.dialogue-speaker {
+  font-family: var(--sb-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sb-ink);
+}
+
+.dialogue-mood-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sb-pine-soft) 18%, var(--sb-parchment) 82%);
+  border: 1px solid var(--sb-pine-soft);
+  color: var(--sb-pine-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: var(--sb-text-base);
+  line-height: 1.62;
+  color: var(--sb-ink);
+  min-block-size: 3.1em;
+}
+
+.dialogue-choices {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dialogue-footer {
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--sb-ink-soft);
+}
+
+/* ==========================================================================
+   绘本背包抽屉与 360° 道具手绘检视卡片
+   ========================================================================== */
+
+.inv-drawer-wrap {
+  position: fixed;
+  right: clamp(0.55rem, 1.4vw, 1rem);
+  bottom: 4.1rem;
+  z-index: 25;
+  inline-size: min(92dvw, 480px);
+  pointer-events: auto;
+}
+
+.inv-drawer {
+  padding: 0.85rem;
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-parchment);
+  background-image: var(--sb-paper-grain);
+  border: 2.5px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 2.5px var(--sb-border-brass),
+    0 12px 32px rgb(9 20 26 / 0.44);
+}
+
+.inv-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.inv-drawer__title {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: 1rem;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.55rem;
+  max-block-size: 36dvh;
+  overflow-y: auto;
+  padding: 0.15rem;
+}
+
+.inv-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.45rem 0.35rem;
+  border-radius: 12px;
+  background: var(--sb-surface-card-alt);
+  border: 2px solid var(--sb-border-ink);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.inv-slot.is-selected {
+  background: color-mix(in oklab, var(--sb-amber) 34%, var(--sb-parchment) 66%);
+  border-color: var(--sb-ochre);
+}
+
+.inv-slot.is-combine-target {
+  border-style: dashed;
+  border-color: var(--sb-moss);
+  background: color-mix(in oklab, var(--sb-moss) 22%, var(--sb-parchment) 78%);
+}
+
+.inv-slot__img {
+  inline-size: 56px;
+  block-size: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.inv-slot__name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sb-ink);
+  line-height: 1.2;
+}
+
+.inv-slot__inspect {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-inline-size: 26px;
+  min-block-size: 26px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--sb-border-ink);
+  background: var(--sb-parchment);
+  color: var(--sb-ink);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+/* 360° 道具手绘检视卡片 */
+.inspect-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.15rem;
+  align-items: center;
+}
+
+@container (max-width: 560px) {
+  .inspect-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inspect-stage {
+  perspective: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inspect-medallion {
+  inline-size: 200px;
+  block-size: 200px;
+  border-radius: 22px;
+  padding: 14px;
+  background: radial-gradient(circle at 30% 25%, #fff9eb 0%, #e7d4b1 100%);
+  border: 3px solid var(--sb-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--sb-brass),
+    0 12px 26px rgb(34 22 14 / 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: transform 0.12s ease-out;
+}
+
+.inspect-medallion img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.inspect-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.inspect-hint {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--sb-amber) 18%, var(--sb-parchment) 82%);
+  border-left: 4px solid var(--sb-amber-deep);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   箱庭拓扑地图（BoxGardenMap）
+   ========================================================================== */
+
+.map-canvas-wrap {
+  border-radius: var(--sb-radius-md);
+  background: #ede0c4;
+  background-image: var(--sb-paper-grain);
+  border: 2px solid var(--sb-border-ink);
+  padding: 0.65rem;
+}
+
+.map-svg {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 48dvh;
+  display: block;
+}
+
+.map-node-btn {
+  cursor: pointer;
+}
+
+.map-node-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.map-node-btn.is-current {
+  opacity: 1;
+  cursor: default;
+  filter: drop-shadow(0 0 6px rgb(230 155 58 / 0.55));
+}
+
+.map-legend {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font-size: 0.82rem;
+  color: var(--sb-ink-soft);
+}
+
+.map-scene-list {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.55rem;
+}
+
+.map-scene-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: var(--sb-surface-card);
+  border: 2px solid var(--sb-border-ink);
+  color: var(--sb-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.map-scene-chip.is-current {
+  border-color: var(--sb-ochre);
+  background: color-mix(in oklab, var(--sb-amber) 25%, var(--sb-parchment) 75%);
+}
+
+.map-scene-chip:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   绘本手账三标签（线索板 / 3级涂鸦提示本 / 观察图鉴）
+   ========================================================================== */
+
+.journal-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--sb-border-ink);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.journal-card {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-surface-card);
+  border: 2px solid var(--sb-border-ink);
+  box-shadow: 0 3px 10px rgb(34 22 14 / 0.12);
+}
+
+.journal-card h2,
+.journal-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--sb-font-display);
+  font-size: 1rem;
+}
+
+.journal-card p {
+  margin: 0.25rem 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--sb-ink-soft);
+}
+
+.hint-tier-box {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: var(--sb-parchment-warm);
+  border-left: 4px solid var(--sb-pine-soft);
+  font-size: 0.88rem;
+}
+
+.hint-tier-box.tier-2 {
+  border-left-color: var(--sb-amber-deep);
+}
+
+.hint-tier-box.tier-3 {
+  border-left-color: var(--sb-ochre);
+}
+
+/* ==========================================================================
+   微缩机关工作台样式（27 个机关通用视觉与触感反馈）
+   ========================================================================== */
+
+.pz-workbench-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@container (min-width: 760px) {
+  .pz-workbench-layout:has(.pz-clue-drawer) {
+    grid-template-columns: 1fr 250px;
+  }
+}
+
+.pz-clue-drawer {
+  padding: 0.75rem;
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-parchment);
+  border: 2px solid var(--sb-border-ink);
+}
+
+.pz-clue-drawer__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--sb-font-display);
+  font-size: 0.98rem;
+}
+
+.pz-clue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pz-clue-card {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background: var(--sb-parchment-warm);
+  border: 1.5px solid var(--sb-border-ink);
+  font-size: 0.82rem;
+}
+
+.pz-clue-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.pz-clue-card p,
+.pz-clue-empty {
+  margin: 0;
+  color: var(--sb-ink-soft);
+  line-height: 1.45;
+  font-size: 0.82rem;
+}
+
+.pz-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.pz-visual-card {
+  padding: 0.8rem;
+  border-radius: var(--sb-radius-md);
+  background: color-mix(in oklab, var(--sb-parchment) 92%, var(--sb-brass) 8%);
+  border: 2px solid var(--sb-brass-dark);
+  box-shadow: inset 0 2px 8px rgb(44 30 22 / 0.14);
+}
+
+.pz-visual-card svg {
+  inline-size: 100%;
+  max-block-size: 240px;
+  display: block;
+}
+
+.pz-caption {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--sb-pine-deep) 8%, var(--sb-parchment) 92%);
+  color: var(--sb-ink);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.pz-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.65rem;
+}
+
+.pz-control-box {
+  padding: 0.75rem;
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-parchment);
+  border: 2px solid var(--sb-border-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pz-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sb-ink);
+}
+
+.pz-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pz-slider {
+  inline-size: 100%;
+  accent-color: var(--sb-ochre);
+  min-block-size: 28px;
+}
+
+.pz-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sb-parchment-warm);
+  border: 1.5px solid var(--sb-border-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pz-step-pills,
+.pz-pipe-status,
+.pz-litho-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.pz-pill {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sb-parchment-warm);
+  border: 1.5px solid var(--sb-border-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pz-pill.is-ok {
+  background: color-mix(in oklab, var(--sb-moss) 22%, var(--sb-parchment) 78%);
+  border-color: var(--sb-moss);
+  color: #1f4d34;
+}
+
+.pz-pill.is-warn {
+  background: color-mix(in oklab, var(--sb-ochre) 20%, var(--sb-parchment) 80%);
+  border-color: var(--sb-ochre);
+  color: #7c2415;
+}
+
+/* 4x4 流体管网盘 */
+.pz-pipe-grid-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pz-pipe-side-tag,
+.pz-pipe-outlets {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sb-pine-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.4rem;
+}
+
+.pz-pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 62px);
+  gap: 5px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #172b33;
+  border: 2.5px solid var(--sb-brass);
+}
+
+.pz-pipe-cell {
+  inline-size: 62px;
+  block-size: 62px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid #40616d;
+  background: #213842;
+  color: #f6ecd7;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pz-pipe-cell.is-wet {
+  border-color: #6ce0f2;
+  background: #1f4b57;
+}
+
+.pz-pipe-cell.is-leak {
+  border-color: #e66151;
+}
+
+.pz-pipe-cell.is-slot {
+  border: 2px dashed #f0c265;
+  background: #3d3221;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pz-pipe-cell:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pz-pipe-svg {
+  inline-size: 58px;
+  block-size: 58px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pz-smooth-rot {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pz-flow-dash {
+    stroke-dasharray: 8 6;
+    animation: pipeFlow 0.8s linear infinite;
+  }
+
+  .pz-pendulum-arm {
+    transform-origin: 210px 28px;
+    animation: pendulumSwing 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pipeFlow {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pendulumSwing {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+/* 五音石琴、拼盘、山脊灯阵与四联阀 */
+.pz-litho-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.4rem;
+}
+
+.pz-stone-btn {
+  flex: 1 1 0;
+  max-inline-size: 98px;
+  border-radius: 14px 14px 8px 8px;
+  border: 2.5px solid #2b211a;
+  color: #fffaf0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgb(34 24 18 / 0.35);
+}
+
+.pz-stone-btn.is-ringing {
+  outline: 3px solid #ffe49c;
+  filter: brightness(1.18);
+}
+
+.pz-stone-rune {
+  font-size: 1.45rem;
+}
+
+.pz-stone-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pz-mosaic-grid,
+.pz-valve-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  gap: 0.65rem;
+}
+
+.pz-mosaic-tile,
+.pz-valve-btn {
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: var(--sb-parchment-warm);
+  border: 2px solid var(--sb-border-ink);
+  color: var(--sb-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.pz-mosaic-tile.is-aligned,
+.pz-valve-btn.is-open {
+  background: color-mix(in oklab, var(--sb-moss) 22%, var(--sb-parchment) 78%);
+  border-color: var(--sb-moss);
+}
+
+.pz-mosaic-glyph,
+.pz-valve-wheel {
+  font-size: 1.8rem;
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.pz-ridge-grid,
+.pz-album-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 0.6rem;
+}
+
+.pz-ridge-card,
+.pz-album-slot {
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: var(--sb-parchment-warm);
+  border: 2px solid var(--sb-border-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--sb-ink);
+  text-align: left;
+}
+
+.pz-album-slot {
+  cursor: pointer;
+}
+
+.pz-ridge-card.is-lit,
+.pz-album-slot.is-aligned {
+  background: color-mix(in oklab, var(--sb-amber) 24%, var(--sb-parchment) 76%);
+  border-color: var(--sb-amber-deep);
+}
+
+.pz-ridge-title,
+.pz-slot-num {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.pz-ridge-wind,
+.pz-ridge-shield,
+.pz-slot-content {
+  font-size: 0.8rem;
+  color: var(--sb-ink-soft);
+}
+
+/* ==========================================================================
+   暂停菜单、章节选择与结局画廊
+   ========================================================================== */
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--sb-surface-card);
+  border: 1.5px solid var(--sb-border-ink);
+  flex-wrap: wrap;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.7rem;
+}
+
+.chapter-card {
+  padding: 0.85rem;
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-surface-card);
+  border: 2px solid var(--sb-border-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chapter-card.is-locked {
+  opacity: 0.65;
+}
+
+.ending-banner {
+  padding: 1.15rem;
+  border-radius: var(--sb-radius-md);
+  background: linear-gradient(135deg, #fbe8be 0%, #f5d399 100%);
+  border: 2.5px solid var(--sb-ink);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Forced Colors Mode (Windows 高对比度无障碍兼容)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .sb-btn,
+  .sb-icon-btn,
+  .sb-dialog__frame,
+  .dialogue-card,
+  .inv-drawer,
+  .hud-plaque,
+  .journal-card {
+    border: 2px solid ButtonText;
+    box-shadow: none;
+  }
+
+  :where(button, a, input, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

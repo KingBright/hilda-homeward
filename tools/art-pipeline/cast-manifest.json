@@ -1,0 +1,524 @@
+{
+  "version": "5.0",
+  "owner": "art-cast",
+  "status": "complete",
+  "visualQaPassed": true,
+  "artBible": "Nordic gouache storybook illustration inspired by Luke Pearson Hilda aesthetic, warm sepia-brown ink linework (never harsh pure black), textured cold-pressed watercolor paper grain, muted teal-slate blues, warm amber gold, ochre red, cozy atmospheric hand-painted indie adventure game art, crisp silhouette, high artistic craft",
+  "summary": {
+    "totalFiles": 32,
+    "uiFiles": 1,
+    "castFiles": 13,
+    "itemFiles": 18,
+    "totalBytes": 1588590,
+    "uiBytes": 259722,
+    "castBytes": 925424,
+    "itemBytes": 403444
+  },
+  "ui": {
+    "title-bg": {
+      "path": "assets/ui/title-bg.webp",
+      "publicPath": "public/assets/ui/title-bg.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/ui/title-bg.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 259722
+    }
+  },
+  "cast": {
+    "hilda": {
+      "portrait": {
+        "path": "assets/cast/hilda-portrait.webp",
+        "publicPath": "public/assets/cast/hilda-portrait.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/hilda-portrait.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 32092
+      },
+      "expressions": {
+        "path": "assets/cast/hilda-expressions.webp",
+        "publicPath": "public/assets/cast/hilda-expressions.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/hilda-expressions.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 105084,
+        "cols": 2,
+        "rows": 2,
+        "cellWidth": 512,
+        "cellHeight": 512,
+        "cells": {
+          "neutral": {
+            "col": 0,
+            "row": 0,
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 0%"
+          },
+          "happy": {
+            "col": 1,
+            "row": 0,
+            "x": 512,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 0%"
+          },
+          "curious": {
+            "col": 0,
+            "row": 1,
+            "x": 0,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 100%"
+          },
+          "worried": {
+            "col": 1,
+            "row": 1,
+            "x": 512,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 100%"
+          }
+        },
+        "aliases": {
+          "warm": "neutral",
+          "proud": "happy",
+          "sleepy": "neutral",
+          "surprised": "happy",
+          "thinking": "curious",
+          "determined": "worried",
+          "scared": "worried"
+        }
+      }
+    },
+    "twig": {
+      "portrait": {
+        "path": "assets/cast/twig-portrait.webp",
+        "publicPath": "public/assets/cast/twig-portrait.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/twig-portrait.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 24020
+      },
+      "expressions": {
+        "path": "assets/cast/twig-expressions.webp",
+        "publicPath": "public/assets/cast/twig-expressions.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/twig-expressions.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 83052,
+        "cols": 2,
+        "rows": 2,
+        "cellWidth": 512,
+        "cellHeight": 512,
+        "cells": {
+          "alert": {
+            "col": 0,
+            "row": 0,
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 0%"
+          },
+          "sniffing": {
+            "col": 1,
+            "row": 0,
+            "x": 512,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 0%"
+          },
+          "happy": {
+            "col": 0,
+            "row": 1,
+            "x": 0,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 100%"
+          },
+          "scared": {
+            "col": 1,
+            "row": 1,
+            "x": 512,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 100%"
+          }
+        },
+        "aliases": {
+          "neutral": "alert",
+          "warm": "happy",
+          "proud": "alert",
+          "curious": "sniffing",
+          "thinking": "sniffing",
+          "determined": "alert",
+          "worried": "scared",
+          "surprised": "alert",
+          "sleepy": "happy"
+        }
+      }
+    },
+    "david": {
+      "portrait": {
+        "path": "assets/cast/david-portrait.webp",
+        "publicPath": "public/assets/cast/david-portrait.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/david-portrait.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 37156
+      },
+      "expressions": {
+        "path": "assets/cast/david-expressions.webp",
+        "publicPath": "public/assets/cast/david-expressions.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/david-expressions.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 134852,
+        "cols": 2,
+        "rows": 2,
+        "cellWidth": 512,
+        "cellHeight": 512,
+        "cells": {
+          "nervous": {
+            "col": 0,
+            "row": 0,
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 0%"
+          },
+          "determined": {
+            "col": 1,
+            "row": 0,
+            "x": 512,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 0%"
+          },
+          "happy": {
+            "col": 0,
+            "row": 1,
+            "x": 0,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 100%"
+          },
+          "surprised": {
+            "col": 1,
+            "row": 1,
+            "x": 512,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 100%"
+          }
+        },
+        "aliases": {
+          "neutral": "happy",
+          "warm": "happy",
+          "proud": "determined",
+          "curious": "surprised",
+          "thinking": "nervous",
+          "worried": "nervous",
+          "scared": "nervous",
+          "sleepy": "happy"
+        }
+      }
+    },
+    "frida": {
+      "portrait": {
+        "path": "assets/cast/frida-portrait.webp",
+        "publicPath": "public/assets/cast/frida-portrait.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/frida-portrait.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 29758
+      },
+      "expressions": {
+        "path": "assets/cast/frida-expressions.webp",
+        "publicPath": "public/assets/cast/frida-expressions.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/frida-expressions.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 102238,
+        "cols": 2,
+        "rows": 2,
+        "cellWidth": 512,
+        "cellHeight": 512,
+        "cells": {
+          "thinking": {
+            "col": 0,
+            "row": 0,
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 0%"
+          },
+          "excited": {
+            "col": 1,
+            "row": 0,
+            "x": 512,
+            "y": 0,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 0%"
+          },
+          "warm": {
+            "col": 0,
+            "row": 1,
+            "x": 0,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "0% 100%"
+          },
+          "focused": {
+            "col": 1,
+            "row": 1,
+            "x": 512,
+            "y": 512,
+            "w": 512,
+            "h": 512,
+            "bgPos": "100% 100%"
+          }
+        },
+        "aliases": {
+          "neutral": "warm",
+          "happy": "excited",
+          "curious": "thinking",
+          "surprised": "excited",
+          "proud": "excited",
+          "determined": "focused",
+          "worried": "focused",
+          "scared": "focused",
+          "sleepy": "warm"
+        }
+      }
+    },
+    "alfur": {
+      "portrait": {
+        "path": "assets/cast/alfur.webp",
+        "publicPath": "public/assets/cast/alfur.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/alfur.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 57866
+      }
+    },
+    "mom": {
+      "portrait": {
+        "path": "assets/cast/mom.webp",
+        "publicPath": "public/assets/cast/mom.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/mom.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 68472
+      }
+    },
+    "babyTroll": {
+      "portrait": {
+        "path": "assets/cast/babyTroll.webp",
+        "publicPath": "public/assets/cast/babyTroll.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/babyTroll.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 104206
+      }
+    },
+    "trollMother": {
+      "portrait": {
+        "path": "assets/cast/trollMother.webp",
+        "publicPath": "public/assets/cast/trollMother.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/trollMother.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 101150
+      }
+    },
+    "woff": {
+      "portrait": {
+        "path": "assets/cast/woff.webp",
+        "publicPath": "public/assets/cast/woff.webp",
+        "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/cast/woff.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 45478
+      }
+    }
+  },
+  "items": {
+    "paper-bird": {
+      "itemId": "paper_bird",
+      "path": "assets/items/paper-bird.webp",
+      "publicPath": "public/assets/items/paper-bird.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/paper-bird.webp",
+      "width": 603,
+      "height": 600,
+      "bytes": 19162
+    },
+    "brass-lantern": {
+      "itemId": "brass_lantern",
+      "path": "assets/items/brass-lantern.webp",
+      "publicPath": "public/assets/items/brass-lantern.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/brass-lantern.webp",
+      "width": 595,
+      "height": 593,
+      "bytes": 24854
+    },
+    "mom-scarf": {
+      "itemId": "mom_scarf",
+      "path": "assets/items/mom-scarf.webp",
+      "publicPath": "public/assets/items/mom-scarf.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/mom-scarf.webp",
+      "width": 620,
+      "height": 617,
+      "bytes": 34184
+    },
+    "shaded-lantern": {
+      "itemId": "shaded_lantern",
+      "path": "assets/items/shaded-lantern.webp",
+      "publicPath": "public/assets/items/shaded-lantern.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/shaded-lantern.webp",
+      "width": 605,
+      "height": 602,
+      "bytes": 30924
+    },
+    "brass-crank": {
+      "itemId": "brass_crank",
+      "path": "assets/items/brass-crank.webp",
+      "publicPath": "public/assets/items/brass-crank.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/brass-crank.webp",
+      "width": 606,
+      "height": 604,
+      "bytes": 17582
+    },
+    "hemp-rope": {
+      "itemId": "hemp_rope",
+      "path": "assets/items/hemp-rope.webp",
+      "publicPath": "public/assets/items/hemp-rope.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/hemp-rope.webp",
+      "width": 590,
+      "height": 587,
+      "bytes": 29794
+    },
+    "iron-hook": {
+      "itemId": "iron_hook",
+      "path": "assets/items/iron-hook.webp",
+      "publicPath": "public/assets/items/iron-hook.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/iron-hook.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 10938
+    },
+    "grapple-hook": {
+      "itemId": "grapple_hook",
+      "path": "assets/items/grapple-hook.webp",
+      "publicPath": "public/assets/items/grapple-hook.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/grapple-hook.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 23194
+    },
+    "waterclock-blueprint": {
+      "itemId": "waterclock_blueprint",
+      "path": "assets/items/waterclock-blueprint.webp",
+      "publicPath": "public/assets/items/waterclock-blueprint.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/waterclock-blueprint.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17462
+    },
+    "long-pole": {
+      "itemId": "long_pole",
+      "path": "assets/items/long-pole.webp",
+      "publicPath": "public/assets/items/long-pole.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/long-pole.webp",
+      "width": 527,
+      "height": 524,
+      "bytes": 8814
+    },
+    "copper-valve": {
+      "itemId": "copper_valve",
+      "path": "assets/items/copper-valve.webp",
+      "publicPath": "public/assets/items/copper-valve.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/copper-valve.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 20540
+    },
+    "cast-weights": {
+      "itemId": "cast_weights",
+      "path": "assets/items/cast-weights.webp",
+      "publicPath": "public/assets/items/cast-weights.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/cast-weights.webp",
+      "width": 514,
+      "height": 512,
+      "bytes": 12432
+    },
+    "crystal-prism": {
+      "itemId": "crystal_prism",
+      "path": "assets/items/crystal-prism.webp",
+      "publicPath": "public/assets/items/crystal-prism.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/crystal-prism.webp",
+      "width": 596,
+      "height": 593,
+      "bytes": 16462
+    },
+    "echo-fork": {
+      "itemId": "echo_fork",
+      "path": "assets/items/echo-fork.webp",
+      "publicPath": "public/assets/items/echo-fork.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/echo-fork.webp",
+      "width": 588,
+      "height": 586,
+      "bytes": 15688
+    },
+    "brass-gears": {
+      "itemId": "brass_gears",
+      "path": "assets/items/brass-gears.webp",
+      "publicPath": "public/assets/items/brass-gears.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/brass-gears.webp",
+      "width": 576,
+      "height": 573,
+      "bytes": 26510
+    },
+    "wool-felt": {
+      "itemId": "wool_felt",
+      "path": "assets/items/wool-felt.webp",
+      "publicPath": "public/assets/items/wool-felt.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/wool-felt.webp",
+      "width": 586,
+      "height": 583,
+      "bytes": 26142
+    },
+    "rescue-line": {
+      "itemId": "rescue_line",
+      "path": "assets/items/rescue-line.webp",
+      "publicPath": "public/assets/items/rescue-line.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/rescue-line.webp",
+      "width": 582,
+      "height": 580,
+      "bytes": 35792
+    },
+    "storm-beacon-lens": {
+      "itemId": "storm_beacon_lens",
+      "path": "assets/items/storm-beacon-lens.webp",
+      "publicPath": "public/assets/items/storm-beacon-lens.webp",
+      "absolutePath": "/Users/jinliang/workspace/hilda-homeward/public/assets/items/storm-beacon-lens.webp",
+      "width": 586,
+      "height": 583,
+      "bytes": 32970
+    }
+  }
+}
